@@ -1,0 +1,18 @@
+hostname Switch
+service password-encryption
+enable secret <removed>
+
+interface range FastEthernet0/1 - 24
+ shutdown
+
+interface GigabitEthernet0/1
+ switchport access vlan 20
+ switchport mode access
+
+interface GigabitEthernet0/2
+ switchport access vlan 20
+ switchport mode access
+
+line con 0
+ password <removed>
+ login
