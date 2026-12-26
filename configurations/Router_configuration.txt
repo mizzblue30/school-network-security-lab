@@ -1,0 +1,51 @@
+hostname Router
+service timestamps log datetime msec
+service password-encryption
+enable secret <removed>
+!
+ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp excluded-address 192.168.20.1 192.168.20.9
+ip dhcp pool STAFF
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ip dhcp pool STUDENT
+ network 192.168.20.0 255.255.255.0
+ default-router 192.168.20.1
+!
+license boot module c1900 technology-package securityk9
+!
+ip ips config location flash:ipsdir retries 1
+ip ips name IOSIPS
+ip ips signature-category
+  category all
+   retired true
+  category ios_ips basic
+   retired false
+!
+interface GigabitEthernet0/0
+ no ip address
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+!
+interface GigabitEthernet0/1
+ ip address 192.168.20.1 255.255.255.0
+ ip ips IOSIPS out
+ ip access-group STUDENT-RESTRICTIONS in
+!
+ip access-list extended STUDENT-RESTRICTIONS
+ permit icmp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 echo-reply
+ permit tcp 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255 established
+ deny ip 192.168.20.0 0.0.0.255 192.168.10.0 0.0.0.255
+ deny ip 192.168.20.0 0.0.0.255 192.168.30.0 0.0.0.255
+ permit ip any any
+!
+logging 192.168.30.5
+line con 0
+ password <removed>
+ login
