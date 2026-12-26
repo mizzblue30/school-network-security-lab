@@ -1,18 +1,18 @@
 # school-network-security-lab
-School Network Security Implementation
+## School Network Security Implementation
 
 A wireless school network designed and implemented in Cisco Packet Tracer, with separate networks for teachers, students and the school's internal server.
 
-Network Design
-
-VLAN| Users| Network
-10| Teachers and printer| 192.168.10.0/24
-20| Students| 192.168.20.0/24
-30| Server| 192.168.30.0/24
+**Network Design**
+|VLAN| Users| Network
+| --- | --- | --- |
+|10| Teachers and printer| 192.168.10.0/24
+|20| Students| 192.168.20.0/24
+|30| Server| 192.168.30.0/24
 
 Inter-VLAN routing is configured on a Cisco 1941 router to enable controlled communication between networks.
 
-Security Controls
+**Security Controls**
 
 - VLAN segmentation to separate network groups.
 - WPA2-PSK wireless authentication.
@@ -23,17 +23,17 @@ Security Controls
 - Syslog for centralised event logging.
 - Cisco IOS IPS configured to detect ICMP ping traffic using signature 2004.
 
-Testing and Evidence
+**Testing and Evidence**
 
 Connectivity and security controls were tested in Packet Tracer. Evidence and test results are available in the project report.
 
-Limitations
+**Limitations**
 
 - The IPS generates alerts for detected ping traffic but does not block it.
 - Anyone with the teachers' Wi-Fi password can connect to the teachers' network.
 - The design does not include an internet connection.
 - Device passwords are shared lab credentials.
 
-Documentation
+**Documentation**
 
 See "School Network Security Project Report.pdf" for the network topology, implementation evidence, security configurations and test results.
