@@ -1,0 +1,29 @@
+hostname Switch
+service password-encryption
+enable secret <removed>
+
+interface FastEthernet0/1
+ switchport access vlan 30
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky
+
+interface FastEthernet0/2
+ switchport access vlan 10
+ switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky
+
+interface range FastEthernet0/3 - 24
+ shutdown
+
+interface GigabitEthernet0/1
+ switchport mode trunk
+
+interface GigabitEthernet0/2
+ switchport access vlan 10
+ switchport mode access
+
+line con 0
+ password <removed>
+ login
